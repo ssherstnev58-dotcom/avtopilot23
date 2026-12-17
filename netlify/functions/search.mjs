@@ -33,7 +33,7 @@ export default async (req) => {
   const KEY2 = getEnv("ROSSKO_KEY2");
   const DELIVERY_ID = getEnv("ROSSKO_DELIVERY_ID") || "000000002";
   const ADDRESS_ID = getEnv("ROSSKO_ADDRESS_ID") || "6847";
-  const MARKUP = parseFloat(getEnv("MARKUP_SITE") || "1.25") || 1.25;
+  const MARKUP = parseFloat(getEnv("MARKUP_SITE") || "1.20") || 1.20;
 
   if (!KEY1 || !KEY2) {
     return Response.json({ error: "API Rossko не настроен на сервере" }, { status: 500 });
