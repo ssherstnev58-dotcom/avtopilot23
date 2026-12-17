@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автопилот 23 — Автозапчасти в Краснодаре (ул. Дачная, 268)</title>
+  <meta name="description" content="Автопилот 23 — автозапчасти для китайских и иностранных авто в Краснодаре, ул. Дачная, 268. Работаем с 2012 года. Подбор по VIN, спецусловия для СТО." />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --white: #ffffff;
+      --ink: #111317;
+      --muted: #5c6472;
+      --line: #dfe3ea;
+      --red: #d61f26;
+      --red-h: #b7161c;
+      --tg: #1c93e3;
+      --tg-h: #157bc2;
+      --wa: #1fa855;
+      --wa-h: #178b44;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Compact Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-name span { color: var(--red); }
+
+    .brand-addr {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .head-tel {
+      font-weight: 700;
+      font-size: 15px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-tg:hover { background: var(--tg-h); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-h); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #262b35; }
+    .btn-ghost { background: var(--white); color: var(--ink); border-color: #c8cfd9; }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* Screen 1: Main card */
+    .main-block {
+      padding: 28px 0 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-left {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .brands-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .b-chip {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .b-chip.cn {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+    .b-chip:hover { border-color: var(--red); }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .stats-row strong { color: var(--ink); }
+    .stats-row a:hover { color: var(--red); text-decoration: underline; }
+
+    /* Right: VIN form */
+    .vin-box {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vin-head {
+      background: var(--ink);
+      color: #fff;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tab-btn {
+      background: #1b1f27;
+      color: #9aa3b2;
+      border: none;
+      padding: 13px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-bottom-color: var(--red);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .search-row input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid #cdd3dd;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .search-row input:focus { border-color: var(--ink); background: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-h); }
+
+    .res-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: grid;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .res-item {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .res-item.exact { border-left: 3px solid var(--red); background: #fff; }
+    .res-info { min-width: 0; }
+    .res-brand { font-weight: 800; font-size: 13.5px; }
+    .res-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+    .res-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .res-right { text-align: right; flex-shrink: 0; }
+    .res-price { font-weight: 800; font-size: 15px; color: var(--ink); }
+    .res-order { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--tg); }
+    .res-order:hover { text-decoration: underline; }
+    .res-msg { font-size: 13px; color: var(--muted); padding: 10px 0; }
+
+    .vin-body {
+      padding: 20px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #cdd3dd;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .form-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .vin-foot {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .vin-foot strong { color: var(--ink); }
+
+    /* Compact B2B Strip */
+    .sto-strip {
+      background: var(--ink);
+      color: #fff;
+      border-left: 5px solid var(--red);
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sto-strip-text strong {
+      font-size: 15.5px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .sto-strip-text span {
+      font-size: 13.5px;
+      color: #b7bfcd;
+    }
+
+    /* Screen 2: Contacts & Map */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .contacts-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .c-row { margin-bottom: 12px; }
+    .c-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .c-val {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .c-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 310px;
+    }
+    .map-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      border: 0;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 0 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .head-tel { display: none; }
+      body { padding-bottom: 64px; }
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        background: var(--white);
+        border-top: 1px solid #cbd2dc;
+        padding: 9px 12px;
+      }
+      .mobile-bar .btn { padding: 10px 6px; font-size: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-addr { display: none; }
+      .head-actions .btn-wa { display: none; }
+      .form-btns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap head-row">
+      <div class="brand">
+        <img src="data:image/jpeg;base64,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" alt="Автопилот 23" />
+        <div>
+          <div class="brand-name">АВТОПИЛОТ <span>23</span></div>
+          <div class="brand-addr">Краснодар · ул. Дачная, 268 (ЖК «Панорама»)</div>
+        </div>
+      </div>
+
+      <div class="head-actions">
+        <a href="tel:+79034111980" class="head-tel mono">+7 (903) 411-19-80</a>
+        <a class="btn btn-tg" href="https://t.me/autopilot_23" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.3-1.2-.8-2.1-1.9-1.7L2.6 9.6c-1.2.5-1.1 2.2.1 2.6l4.5 1.4 10.4-6.6c.5-.3.9-.1.6.2l-8.4 7.6-.3 4.6c.5 0 .7-.2 1-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l3.1-14.7z"/></svg>
+          Telegram
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/79034111980" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.9-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.5.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.4.1.2.1.8-.1 1.5z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Screen 1 -->
+    <section class="main-block">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div>
+            <div class="eyebrow">Работаем в Краснодаре с 2012 года</div>
+            <h1>Запчасти для китайских авто и иномарок с точным подбором по VIN</h1>
+            <p class="lead">
+              Масла, фильтры для ТО, колодки, ходовая и детали двигателя. В наличии на ул. Дачной, 268 и под заказ со складов Краснодара за 1–2 часа.
+            </p>
+            <div class="brands-line">
+              <span class="b-chip cn" onclick="pick('Haval')">Haval</span>
+              <span class="b-chip cn" onclick="pick('Chery')">Chery</span>
+              <span class="b-chip cn" onclick="pick('Geely')">Geely</span>
+              <span class="b-chip cn" onclick="pick('Changan')">Changan</span>
+              <span class="b-chip cn" onclick="pick('Omoda')">Omoda</span>
+              <span class="b-chip cn" onclick="pick('Exeed')">Exeed</span>
+              <span class="b-chip cn" onclick="pick('Jetour')">Jetour</span>
+              <span class="b-chip cn" onclick="pick('Tank')">Tank</span>
+              <span class="b-chip" onclick="pick('Kia / Hyundai')">Kia / Hyundai</span>
+              <span class="b-chip" onclick="pick('Toyota / Nissan')">Япония</span>
+              <span class="b-chip" onclick="pick('VW / Skoda / Renault')">Европа</span>
+              <span class="b-chip" onclick="pick('Lada Vesta / Largus')">ВАЗ</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <a href="https://2gis.ru/krasnodar/firm/70000001006333725" target="_blank" rel="noopener"><strong>5.0 ★</strong> 2ГИС</a>
+            <a href="https://yandex.ru/maps/org/avtopilot_23/1193300766/" target="_blank" rel="noopener"><strong>4.5 ★</strong> Яндекс Карты</a>
+            <a href="https://www.avito.ru/brands/i13368461" target="_blank" rel="noopener"><strong>4.8 ★</strong> Авито</a>
+          </div>
+        </div>
+
+        <div class="vin-box">
+          <div class="vin-head">
+            <button type="button" id="tArt" class="tab-btn active" onclick="swTab('art')">Поиск по артикулу</button>
+            <button type="button" id="tVin" class="tab-btn" onclick="swTab('vin')">Подбор по VIN</button>
+          </div>
+          <div class="vin-body">
+            <div id="pArt">
+              <div class="search-row">
+                <input id="artQ" type="text" placeholder="Артикул, напр. 2630035505" onkeydown="if(event.key==='Enter')searchArt()" />
+                <button type="button" class="btn btn-red" onclick="searchArt()">Найти</button>
+              </div>
+              <div id="artRes" class="res-list">
+                <div class="res-msg">Введите номер детали — покажем наличие на складе Краснодара, аналоги и цену. Не знаете артикул? Переключитесь на вкладку <strong>«Подбор по VIN»</strong>.</div>
+              </div>
+            </div>
+
+            <div id="pVin" style="display:none;">
+              <form onsubmit="return false;">
+                <div class="field">
+                  <label for="vin">VIN или марка и год авто</label>
+                  <input id="vin" class="mono" type="text" placeholder="Например: Haval Jolion 2023 или LGW..." />
+                </div>
+                <div class="field">
+                  <label for="parts">Что нужно подобрать?</label>
+                  <textarea id="parts" rows="3" placeholder="Например: комплект ТО (масло + 3 фильтра), передние колодки"></textarea>
+                </div>
+                <div class="form-btns">
+                  <button type="button" class="btn btn-tg" onclick="go('tg')">В Telegram →</button>
+                  <button type="button" class="btn btn-wa" onclick="go('wa')">В WhatsApp →</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="vin-foot">
+              Также на связи в <strong>MAX</strong> по номеру <strong class="mono">+7 (903) 411-19-80</strong> — можно просто скинуть фото СТС.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact B2B Bar -->
+    <div class="sto-strip">
+      <div class="sto-strip-text">
+        <strong>Автосервисам и частным мастерам (СТО)</strong>
+        <span>Партнерская скидка · Подбор по фото СТС · Быстрая выдача на Дачной, 268 или отправка курьером на подъемник</span>
+      </div>
+      <a class="btn btn-tg" href="https://t.me/autopilot_23" target="_blank" rel="noopener">Написать @autopilot_23</a>
+    </div>
+
+    <!-- Screen 2: Contacts + Map -->
+    <section class="bottom-grid">
+      <div class="contacts-card">
+        <div>
+          <div class="c-row">
+            <div class="c-label">Адрес магазина</div>
+            <div class="c-val">г. Краснодар, ул. Дачная, д. 268, 1 этаж</div>
+            <div style="font-size: 13px; color: var(--muted);">Пересечение с ул. Восточно-Кругликовской (ЖК «Панорама»)</div>
+          </div>
+          <div class="c-row">
+            <div class="c-label">Телефон · WhatsApp · MAX</div>
+            <div class="c-val mono">
+              <a href="tel:+79034111980">+7 (903) 411-19-80</a><br />
+              <a href="tel:+78619441980" style="font-size: 14px; font-weight: 500; color: var(--muted);">+7 (861) 944-19-80</a>
+            </div>
+          </div>
+          <div class="c-row">
+            <div class="c-label">Telegram</div>
+            <div class="c-val mono"><a href="https://t.me/autopilot_23" target="_blank" rel="noopener" style="color: var(--tg);">@autopilot_23</a></div>
+          </div>
+          <div class="c-row" style="margin-bottom: 0;">
+            <div class="c-label">Оплата</div>
+            <div style="font-size: 13.5px; color: var(--muted);">Наличные, карты, СБП (QR), перевод</div>
+          </div>
+        </div>
+
+        <div class="c-links">
+          <a class="btn btn-ghost" style="padding: 8px 12px; font-size: 13px;" href="https://yandex.ru/maps/org/avtopilot_23/1193300766/" target="_blank" rel="noopener">Яндекс Карты →</a>
+          <a class="btn btn-ghost" style="padding: 8px 12px; font-size: 13px;" href="https://2gis.ru/krasnodar/firm/70000001006333725" target="_blank" rel="noopener">2ГИС →</a>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?ll=39.032000%2C45.044500&mode=search&oid=1193300766&ol=biz&z=16"
+          allowfullscreen="true"
+          title="Автопилот 23 — ул. Дачная, 268">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2012–2026 «Автопилот 23» · Автозапчасти в Краснодаре · ул. Дачная, 268
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-dark" href="tel:+79034111980">Позвонить</a>
+    <a class="btn btn-tg" href="https://t.me/autopilot_23" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn-wa" href="https://wa.me/79034111980" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    function swTab(t) {
+      document.getElementById("pArt").style.display = t === "art" ? "block" : "none";
+      document.getElementById("pVin").style.display = t === "vin" ? "block" : "none";
+      document.getElementById("tArt").classList.toggle("active", t === "art");
+      document.getElementById("tVin").classList.toggle("active", t === "vin");
+    }
+    function pick(b) {
+      swTab("vin");
+      const el = document.getElementById("vin");
+      el.value = b + " ";
+      el.focus();
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    async function searchArt() {
+      const q = document.getElementById("artQ").value.trim();
+      const box = document.getElementById("artRes");
+      if (q.length < 3) { box.innerHTML = '<div class="res-msg">Введите минимум 3 символа артикула.</div>'; return; }
+      box.innerHTML = '<div class="res-msg">Ищем по складам Краснодара...</div>';
+      try {
+        const r = await fetch("/api/search?q=" + encodeURIComponent(q));
+        const d = await r.json();
+        if (!r.ok || d.error) { box.innerHTML = '<div class="res-msg">' + esc(d.error || "Ошибка поиска") + '</div>'; return; }
+        if (!d.items || !d.items.length) {
+          box.innerHTML = '<div class="res-msg">По этому артикулу ничего не найдено. Отправьте VIN на соседней вкладке — подберем вручную.</div>';
+          return;
+        }
+        box.innerHTML = d.items.map(it => {
+          const dlv = it.delivery === 0 ? "Сегодня" : it.delivery + " дн.";
+          const msg = encodeURIComponent(`Здравствуйте! Хочу заказать с сайта:\n${it.brand} ${it.partnumber} (${it.name}) — ${it.price} ₽`);
+          return `<div class="res-item ${it.exact ? "exact" : ""}">
+            <div class="res-info">
+              <div class="res-brand">${esc(it.brand)} <span class="mono">${esc(it.partnumber)}</span></div>
+              <div class="res-name">${esc(it.name)}</div>
+              <div class="res-meta">Ост: ${esc(it.count)} шт. · Срок: ${dlv}</div>
+            </div>
+            <div class="res-right">
+              <div class="res-price mono">${it.price} ₽</div>
+              <a class="res-order" href="https://t.me/autopilot_23?text=${msg}" target="_blank" rel="noopener">Заказать в TG →</a>
+            </div>
+          </div>`;
+        }).join("");
+      } catch (e) {
+        box.innerHTML = '<div class="res-msg">Не удалось связаться со складом. Напишите нам в Telegram или WhatsApp.</div>';
+      }
+    }
+    function go(ch) {
+      const v = document.getElementById("vin").value.trim();
+      const p = document.getElementById("parts").value.trim();
+      if (!v && !p) {
+        window.open(ch === "tg" ? "https://t.me/autopilot_23" : "https://wa.me/79034111980", "_blank", "noopener");
+        return;
+      }
+      const txt = `Здравствуйте! Нужен подбор запчастей:\nАвто / VIN: ${v || "пришлю СТС"}\nДетали: ${p || "уточню в чате"}`;
+      const q = encodeURIComponent(txt);
+      const url = ch === "tg" ? `https://t.me/autopilot_23?text=${q}` : `https://wa.me/79034111980?text=${q}`;
+      window.open(url, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
