@@ -226,10 +226,8 @@
       color: #9aa3b2;
       border: none;
       padding: 13px 10px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
       cursor: pointer;
       border-bottom: 3px solid transparent;
       font-family: inherit;
@@ -252,8 +250,7 @@
       border-radius: 6px;
       padding: 10px 12px;
       font-size: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      text-transform: uppercase;
+      font-family: inherit;
       outline: none;
     }
     .search-row input:focus { border-color: var(--ink); background: #fff; }
@@ -516,21 +513,11 @@
 
         <div class="vin-box">
           <div class="vin-head">
-            <button type="button" id="tArt" class="tab-btn active" onclick="swTab('art')">Поиск по артикулу</button>
-            <button type="button" id="tVin" class="tab-btn" onclick="swTab('vin')">Подбор по VIN</button>
+            <button type="button" id="tVin" class="tab-btn active" onclick="swTab('vin')">Подбор по VIN</button>
+            <button type="button" id="tArt" class="tab-btn" onclick="swTab('art')">Поиск по артикулу</button>
           </div>
           <div class="vin-body">
-            <div id="pArt">
-              <div class="search-row">
-                <input id="artQ" type="text" placeholder="Артикул, напр. 2630035505" onkeydown="if(event.key==='Enter')searchArt()" />
-                <button type="button" class="btn btn-red" onclick="searchArt()">Найти</button>
-              </div>
-              <div id="artRes" class="res-list">
-                <div class="res-msg">Введите номер детали — покажем наличие на складе Краснодара, аналоги и цену. Не знаете артикул? Переключитесь на вкладку <strong>«Подбор по VIN»</strong>.</div>
-              </div>
-            </div>
-
-            <div id="pVin" style="display:none;">
+            <div id="pVin">
               <form onsubmit="return false;">
                 <div class="field">
                   <label for="vin">VIN или марка и год авто</label>
@@ -545,6 +532,16 @@
                   <button type="button" class="btn btn-wa" onclick="go('wa')">В WhatsApp →</button>
                 </div>
               </form>
+            </div>
+
+            <div id="pArt" style="display:none;">
+              <div class="search-row">
+                <input id="artQ" type="text" placeholder="Артикул, например 2630035505" onkeydown="if(event.key==='Enter')searchArt()" />
+                <button type="button" class="btn btn-red" onclick="searchArt()">Найти</button>
+              </div>
+              <div id="artRes" class="res-list">
+                <div class="res-msg">Введите номер детали — покажем наличие на складе Краснодара, аналоги и цену.</div>
+              </div>
             </div>
 
             <div class="vin-foot">
@@ -645,14 +642,22 @@
           box.innerHTML = '<div class="res-msg">По этому артикулу ничего не найдено. Отправьте VIN на соседней вкладке — подберем вручную.</div>';
           return;
         }
-        box.innerHTML = d.items.map(it => {
-          const dlv = it.delivery === 0 ? "Сегодня" : it.delivery + " дн.";
+        let shownAnalogHead = false;
+        box.innerHTML = d.items.map((it, idx) => {
+          const dlv = it.delivery === 0 ? "Сегодня" : it.delivery === 1 ? "Завтра (1 дн.)" : it.delivery + " дн.";
           const msg = encodeURIComponent(`Здравствуйте! Хочу заказать с сайта:\n${it.brand} ${it.partnumber} (${it.name}) — ${it.price} ₽`);
-          return `<div class="res-item ${it.exact ? "exact" : ""}">
+          let sep = "";
+          if (idx === 0 && it.exact) {
+            sep = '<div style="font-size:12px;font-weight:700;color:#d61f26;margin:2px 0;">Запрошенный артикул</div>';
+          } else if (!it.exact && !shownAnalogHead) {
+            shownAnalogHead = true;
+            sep = '<div style="font-size:12px;font-weight:700;color:#5c6472;margin:6px 0 2px;">Аналоги (дубликаты)</div>';
+          }
+          return `${sep}<div class="res-item ${it.exact ? "exact" : ""}">
             <div class="res-info">
               <div class="res-brand">${esc(it.brand)} <span class="mono">${esc(it.partnumber)}</span></div>
               <div class="res-name">${esc(it.name)}</div>
-              <div class="res-meta">Ост: ${esc(it.count)} шт. · Срок: ${dlv}</div>
+              <div class="res-meta">В наличии на складе · Доставка: <strong>${dlv}</strong></div>
             </div>
             <div class="res-right">
               <div class="res-price mono">${it.price} ₽</div>

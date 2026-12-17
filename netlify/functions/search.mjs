@@ -28,11 +28,12 @@ export default async (req) => {
     return Response.json({ error: "Введите корректный артикул (от 3 символов)" }, { status: 400 });
   }
 
-  const KEY1 = process.env.ROSSKO_KEY1;
-  const KEY2 = process.env.ROSSKO_KEY2;
-  const DELIVERY_ID = process.env.ROSSKO_DELIVERY_ID || "000000002";
-  const ADDRESS_ID = process.env.ROSSKO_ADDRESS_ID || "6847";
-  const MARKUP = parseFloat(process.env.MARKUP_SITE || "1.25") || 1.25;
+  const getEnv = (k) => (globalThis.Netlify?.env?.get ? globalThis.Netlify.env.get(k) : undefined) || process.env[k];
+  const KEY1 = getEnv("ROSSKO_KEY1");
+  const KEY2 = getEnv("ROSSKO_KEY2");
+  const DELIVERY_ID = getEnv("ROSSKO_DELIVERY_ID") || "000000002";
+  const ADDRESS_ID = getEnv("ROSSKO_ADDRESS_ID") || "6847";
+  const MARKUP = parseFloat(getEnv("MARKUP_SITE") || "1.25") || 1.25;
 
   if (!KEY1 || !KEY2) {
     return Response.json({ error: "API Rossko не настроен на сервере" }, { status: 500 });
@@ -127,8 +128,12 @@ export default async (req) => {
       return a.price - b.price;
     });
 
+    // Если есть быстрые позиции (до 5 дней), убираем долгие склады (8-20 дней), чтобы не захламлять выдачу
+    const fastOnly = items.filter((x) => x.delivery <= 5);
+    const finalItems = fastOnly.length >= 3 ? fastOnly : items;
+
     return Response.json(
-      { query: cleanQ.toUpperCase(), total: items.length, items: items.slice(0, 12) },
+      { query: cleanQ.toUpperCase(), total: finalItems.length, items: finalItems.slice(0, 10) },
       { headers: { "Cache-Control": "public, max-age=300" } }
     );
   } catch (err) {
