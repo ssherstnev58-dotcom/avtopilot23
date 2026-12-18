@@ -15,8 +15,9 @@ function decodeXml(str) {
     .replace(/&#39;/g, "'");
 }
 
-function roundPrice(val) {
-  return Math.ceil(val / 10) * 10;
+function calcRetailPrice(buyPrice) {
+  const mult = buyPrice < 5000 ? 1.40 : 1.20;
+  return Math.ceil((buyPrice * mult) / 10) * 10;
 }
 
 export default async (req) => {
@@ -112,7 +113,7 @@ export default async (req) => {
           brand,
           partnumber,
           name: name.slice(0, 70),
-          price: roundPrice(best.price * MARKUP),
+          price: calcRetailPrice(best.price),
           count: best.count,
           delivery: best.delivery,
         });
