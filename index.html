@@ -247,6 +247,7 @@
     }
     .search-row input {
       flex: 1;
+      min-width: 0;
       background: var(--bg);
       border: 1px solid #cdd3dd;
       border-radius: 6px;
@@ -279,7 +280,7 @@
     .res-item.exact { border-left: 3px solid var(--red); background: #fff; }
     .res-info { min-width: 0; }
     .res-brand { font-weight: 800; font-size: 13.5px; }
-    .res-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+    .res-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .res-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .res-right { text-align: right; flex-shrink: 0; }
     .res-price { font-weight: 800; font-size: 15px; color: var(--ink); }
@@ -427,12 +428,12 @@
     .mobile-bar { display: none; }
 
     @media (max-width: 860px) {
-      .hero-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .hero-grid, .bottom-grid { grid-template-columns: 1fr; gap: 14px; }
       .head-tel { display: none; }
-      body { padding-bottom: 64px; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
       .mobile-bar {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
         position: fixed;
         bottom: 0;
@@ -441,15 +442,69 @@
         z-index: 80;
         background: var(--white);
         border-top: 1px solid #cbd2dc;
-        padding: 9px 10px;
+        box-shadow: 0 -4px 14px rgba(17, 19, 23, 0.08);
+        padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
       }
-      .mobile-bar .btn { padding: 10px 4px; font-size: 12.5px; }
+      .mobile-bar .btn { padding: 10px 2px; font-size: 12px; border-radius: 7px; }
     }
 
-    @media (max-width: 520px) {
-      .brand-addr { display: none; }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 12px; }
+      .head-row { min-height: 60px; padding: 8px 0; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand img { width: 40px; height: 40px; border-radius: 7px; }
+      .brand-name { font-size: 16.5px; }
+      .brand-addr { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
       .head-actions .btn-wa, .head-actions .btn-max { display: none; }
-      .form-btns { grid-template-columns: 1fr; }
+      .head-actions .btn-tg { padding: 8px 11px; font-size: 13px; }
+      .head-actions .btn-tg svg { width: 14px; height: 14px; }
+
+      .main-block { padding: 14px 0 14px; }
+      .hero-left { padding: 16px; gap: 14px; border-radius: 10px; }
+      .eyebrow { font-size: 11px; margin-bottom: 6px; }
+      h1 { font-size: 21px; line-height: 1.2; margin-bottom: 8px; }
+      .lead { font-size: 13.5px; margin-bottom: 12px; line-height: 1.45; }
+
+      .brands-line {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin: 0 -2px;
+      }
+      .brands-line::-webkit-scrollbar { display: none; }
+      .b-chip { flex-shrink: 0; font-size: 12.5px; padding: 5px 10px; }
+
+      .stats-row { gap: 12px; padding-top: 12px; font-size: 12.5px; }
+
+      .vin-box { border-width: 1.5px; }
+      .tab-btn { font-size: 13.5px; padding: 12px 6px; }
+      .vin-body { padding: 14px; }
+      .field { margin-bottom: 10px; }
+      .field input, .field textarea, .search-row input { font-size: 16px; padding: 10px 11px; }
+      .form-btns { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .form-btns .btn { padding: 11px 8px; font-size: 13.5px; }
+
+      .res-list { max-height: 290px; }
+      .res-item { padding: 9px 10px; gap: 8px; }
+      .res-brand { font-size: 13px; }
+      .res-price { font-size: 14.5px; }
+
+      .sto-strip { padding: 14px 16px; gap: 12px; margin-bottom: 14px; }
+      .sto-strip-text strong { font-size: 14.5px; }
+      .sto-strip-text span { font-size: 12.5px; line-height: 1.4; display: block; }
+      .sto-strip .btn { width: 100%; padding: 10px 12px; }
+
+      .bottom-grid { margin-bottom: 18px; }
+      .contacts-card { padding: 16px; gap: 12px; }
+      .c-row { margin-bottom: 10px; }
+      .c-val { font-size: 15px; }
+      .c-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .c-links .btn { width: 100%; }
+
+      .map-card, .map-card iframe { min-height: 240px; height: 240px; }
+      footer { padding: 10px 12px 18px; font-size: 12px; }
     }
   </style>
 </head>
